@@ -1,25 +1,39 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { createIntl } from 'react-intl';
+import { AppStyled } from './App.styles';
+import { Navigator } from './features/navigator/Navigator';
+import { Routes } from './routes/Routes';
+import { TranslationProvider } from './services/translation/provider/TranslationProvider';
+import { Languages } from './services/translation/translationService.types';
+import "./index.css";
 
 function App() {
+
+  const messages = {
+    [Languages.EN]: {
+      test: 'Test',
+      home: 'Home',
+      list: 'List',
+      filter: 'Filter',
+      language_PT: 'Portuguese',
+      language_EN: 'English',
+    },
+    [Languages.PT]: {
+      test: 'Teste',
+      home: 'Página Inicial',
+      list: 'Lista',
+      filter: 'Filtro',
+      language_PT: 'Português',
+      language_EN: 'Inglês',
+    }
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <TranslationProvider messages={messages}>
+      <AppStyled.container>
+        <Navigator />
+        <Routes />
+      </AppStyled.container>
+    </TranslationProvider>
   );
 }
 
