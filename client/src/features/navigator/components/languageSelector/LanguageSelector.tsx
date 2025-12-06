@@ -1,8 +1,7 @@
 import { Language } from "@mui/icons-material";
-import { Button, Popover, Typography } from "@mui/material";
-import React from "react";
+import { Popover } from "@mui/material";
 import LanguageSelectorStyled from "./LanguageSelector.styles";
-import { useLanguageSelectorViewModel } from "./viewModel/languageSelectorViewModel";
+import { useLanguageSelectorViewModel } from "./hooks/languageSelectorViewModel";
 
 export function LanguageSelector() {
   const { 

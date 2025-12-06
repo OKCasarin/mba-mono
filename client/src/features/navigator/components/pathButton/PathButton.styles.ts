@@ -7,7 +7,7 @@ const PathButtonStyled = {
     textDecoration: 'none',
     fontSize: '16px',
     fontWeight: 600,
-    width: '100px',
+    width: '120px',
     textAlign: 'center',
     borderStyle: 'solid',
     borderWidth: '0px 1px',

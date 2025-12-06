@@ -1,6 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { Home } from "../features/home/Home";
-import { useTranslationContext } from "../services/translation/provider/TranslationProvider";
+import { useTranslationContext } from "../providers/translation/provider/TranslationProvider";
+import { Taxons } from "../features/taxons/Taxons";
+import { Individuals } from "../features/individuals/Individuals";
 
 
 export function Routes() {
@@ -13,12 +15,12 @@ export function Routes() {
     element: <Home />,
   },
   {
-    path: "/list",
-    element: <div>List</div>,
+    path: "/taxons",
+    element: <Taxons />,
   },
   {
-    path: "/filter",
-    element: <div>filter</div>,
+    path: "/individuals",
+    element: <Individuals />,
   },
 ]);
 

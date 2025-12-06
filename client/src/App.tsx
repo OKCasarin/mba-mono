@@ -1,39 +1,27 @@
-import { createIntl } from 'react-intl';
 import { AppStyled } from './App.styles';
 import { Navigator } from './features/navigator/Navigator';
 import { Routes } from './routes/Routes';
-import { TranslationProvider } from './services/translation/provider/TranslationProvider';
-import { Languages } from './services/translation/translationService.types';
+import { TranslationProvider } from './providers/translation/provider/TranslationProvider';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import "./index.css";
+import { messages } from './translations';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { LocalizationProvider } from '@mui/x-date-pickers';
+
+const queryClient = new QueryClient();
 
 function App() {
-
-  const messages = {
-    [Languages.EN]: {
-      test: 'Test',
-      home: 'Home',
-      list: 'List',
-      filter: 'Filter',
-      language_PT: 'Portuguese',
-      language_EN: 'English',
-    },
-    [Languages.PT]: {
-      test: 'Teste',
-      home: 'Página Inicial',
-      list: 'Lista',
-      filter: 'Filtro',
-      language_PT: 'Português',
-      language_EN: 'Inglês',
-    }
-  }
-
   return (
-    <TranslationProvider messages={messages}>
-      <AppStyled.container>
-        <Navigator />
-        <Routes />
-      </AppStyled.container>
-    </TranslationProvider>
+    <QueryClientProvider client={queryClient}>
+      <LocalizationProvider dateAdapter={AdapterDayjs}>
+        <TranslationProvider messages={messages}>
+          <AppStyled.container>
+            <Navigator />
+            <Routes />
+          </AppStyled.container>
+        </TranslationProvider>
+      </LocalizationProvider>
+    </QueryClientProvider>
   );
 }
 

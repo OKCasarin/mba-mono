@@ -1,16 +1,17 @@
-import { useTranslationContext } from "../../services/translation/provider/TranslationProvider";
+import { useTranslationContext } from "../../providers/translation/provider/TranslationProvider";
 import { Nav } from "./Navigator.styles";
 import { LanguageSelector } from "./components/languageSelector/LanguageSelector";
 import { PathButton } from "./components/pathButton/PathButton";
+import { useNavigatorPaths } from "./hooks/navigatorPaths";
 
 export function Navigator() {
-  const { translation } = useTranslationContext();
+  const { pathButtons } = useNavigatorPaths();
 
   return (
     <Nav.container>
-      <PathButton path="/" label={translation.formatMessage({ id: 'home' })}/>
-      <PathButton path="/list" label={translation.formatMessage({ id: 'list' })}/>
-      <PathButton path="/filter" label={translation.formatMessage({ id: 'filter' })}/>
+      {
+        pathButtons.map((pathButton) => <PathButton {...pathButton}/>)
+      }
       <LanguageSelector />
     </Nav.container>
   )

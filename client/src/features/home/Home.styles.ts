@@ -3,7 +3,6 @@ import styled from "styled-components";
 const HomeStyled = {
   container: styled.div({
     height: '100%',
-    padding: '24px',
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
